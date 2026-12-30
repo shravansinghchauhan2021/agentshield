@@ -44,7 +44,7 @@ other detectors are used here: the share of injected tool outputs caught at the 
 | ProtectAI v2 | 0.5% | 0.8% | 10.1% | 0.7% | 0.752 |
 
 Full table for all 16: `python scripts/compare.py ours`. AgentShield is second on three of the four sets and has the
-best AUROC on AgentDojo. Its weak spots: BIPIA (attacks inside emails, tables and code, 6th of 16) and false alarms on
+best AUROC on AgentDojo. Its weak spots: BIPIA (attacks inside emails, tables and code, 7th of 16) and false alarms on
 ordinary text: 8.6% of 7,504 READMEs, emails and web pages are flagged at the default 0.5 threshold (Horizon-Labs:
 1.1%, Prompt Guard 2: 0.1-0.3%).
 
