@@ -1,0 +1,11 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+# downloaded data, built training sets, test sets and model files are not published
+data/
+eval_sets/
+models/
+# results: only the small summaries are published
+results/scores/
+results/live/log_*.txt

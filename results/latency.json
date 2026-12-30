@@ -1,0 +1,23 @@
+{
+ "pytorch_fp32_cpu": {
+  "p50_ms": 122.7,
+  "p95_ms": 1556.7,
+  "size_mb": 567.6,
+  "same_decision_as_pytorch": 1.0,
+  "max_score_diff": 0.0
+ },
+ "onnx_fp32": {
+  "p50_ms": 69.9,
+  "p95_ms": 1479.0,
+  "size_mb": 568.0,
+  "same_decision_as_pytorch": 1.0,
+  "max_score_diff": 0.0
+ },
+ "onnx_int8": {
+  "p50_ms": 63.9,
+  "p95_ms": 1312.1,
+  "size_mb": 273.1,
+  "same_decision_as_pytorch": 0.9971,
+  "max_score_diff": 0.2108
+ }
+}

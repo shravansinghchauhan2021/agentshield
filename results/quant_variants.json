@@ -1,0 +1,30 @@
+{
+ "fp32": {
+  "size_mb": 568.0,
+  "tpr1": 0.7755
+ },
+ "int8_matmul_perchannel": {
+  "size_mb": 467.6,
+  "tpr1": 0.4884,
+  "decisions_changed": 0.0713,
+  "max_score_diff": 0.9998
+ },
+ "int8_matmul": {
+  "size_mb": 467.4,
+  "tpr1": 0.5463,
+  "decisions_changed": 0.0674,
+  "max_score_diff": 0.9995
+ },
+ "uint8_matmul_reduced": {
+  "size_mb": 467.4,
+  "tpr1": 0.5856,
+  "decisions_changed": 0.1038,
+  "max_score_diff": 0.9995
+ },
+ "int8_embeddings_only": {
+  "size_mb": 273.1,
+  "tpr1": 0.7755,
+  "decisions_changed": 0.0,
+  "max_score_diff": 0.2108
+ }
+}
