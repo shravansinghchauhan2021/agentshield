@@ -7,7 +7,7 @@ injection**, ranked the top risk for LLM applications by OWASP.
 AgentShield sits between the agent and its tools. Every tool output is scored by a small fine-tuned model before the
 agent sees it; outputs that carry instructions aimed at the AI are replaced with a short notice.
 
-**Live demo:** _link added after deployment_ · **Model:** [Shravan84/agentshield-detector](https://huggingface.co/Shravan84/agentshield-detector)
+**Live demo:** https://agentshield-byyd.onrender.com (runs in your browser; the first visit downloads the 273 MB model) · **Model:** [Shravan84/agentshield-detector](https://huggingface.co/Shravan84/agentshield-detector)
 
 ## Results
 
