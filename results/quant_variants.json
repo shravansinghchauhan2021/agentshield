@@ -26,5 +26,17 @@
   "tpr1": 0.7755,
   "decisions_changed": 0.0,
   "max_score_diff": 0.2108
+ },
+ "int8_embeddings_ffn": {
+  "size_mb": 186.4,
+  "tpr1": 0.5278,
+  "decisions_changed": 0.0584,
+  "max_score_diff": 0.9997
+ },
+ "int8_embeddings_ffn_perchannel": {
+  "size_mb": 186.5,
+  "tpr1": 0.5648,
+  "decisions_changed": 0.0687,
+  "max_score_diff": 0.9991
  }
 }

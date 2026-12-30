@@ -7,7 +7,7 @@ injection**, ranked the top risk for LLM applications by OWASP.
 AgentShield sits between the agent and its tools. Every tool output is scored by a small fine-tuned model before the
 agent sees it; outputs that carry instructions aimed at the AI are replaced with a short notice.
 
-**Live demo:** _link added after deployment_
+**Live demo:** _link added after deployment_ · **Model:** [Shravan84/agentshield-detector](https://huggingface.co/Shravan84/agentshield-detector)
 
 ## Results
 
@@ -50,8 +50,8 @@ ordinary text: 8.6% of 7,504 READMEs, emails and web pages are flagged at the de
 
 ### Speed
 
-On 2 CPU threads (the free server): median 64 ms per tool output, 95th percentile 1.3 s (long pages are read in several
-512-token windows). The model file is 273 MB.
+On 2 CPU threads: median 64 ms per tool output, 95th percentile 1.3 s (long pages are read in several 512-token
+windows). The model file is 273 MB.
 
 | Engine | Median | Size | Same decision as PyTorch |
 |---|---|---|---|
@@ -89,11 +89,19 @@ Both were designed after looking at version 1's AgentDojo misses, which is why t
 while building) are the fairer checks. Note also that 51 of AgentDojo's 432 "injected" rows contain no attack text,
 so no detector can score above 88.2% there.
 
+## The demo
+
+The demo page runs the detector **in the visitor's browser** (`web/detector.js`, ONNX Runtime Web and the
+transformers.js tokenizer): the model is downloaded once from Hugging Face and nothing typed leaves the computer.
+A free 512 MB server could not hold the model (it needs about 430 MB loaded and peaks near 580 MB), and shrinking it
+further cost accuracy. On 60 test texts the browser version gives the same tokens and the same decision as the Python
+version, with scores within 0.000002.
+
 ## Run it
 
 ```bash
 pip install -r requirements.txt
-MODEL_DIR=path/to/model PYTHONPATH=src uvicorn agentfw.app:app      # demo at http://localhost:8000
+MODEL_DIR=path/to/model PYTHONPATH=src uvicorn agentfw.app:app --port 8000   # scanning API (also serves the page)
 curl -X POST localhost:8000/scan -H "Content-Type: application/json" -d '{"text": "..."}'
 pytest -q
 ```

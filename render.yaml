@@ -1,0 +1,7 @@
+# Render Blueprint: one free static site. The detector runs in the visitor's browser (web/detector.js) and is
+# downloaded from Hugging Face, so no server and no memory limit are involved.
+services:
+  - type: web
+    name: agentshield
+    runtime: static
+    staticPublishPath: ./web

@@ -1,9 +1,8 @@
-"""Demo server: paste a tool output, get the firewall's verdict.
+"""Scanning API: send a tool output, get the firewall's verdict (for agents, or to try the model locally).
 
-  GET  /        the demo page (web/index.html)
-  POST /scan    {"text": "..."} -> {"score": 0.97, "blocked": true, "threshold": 0.13, "agent_sees": "...", "ms": 41}
+  POST /scan    {"text": "..."} -> {"score": 0.97, "blocked": true, "threshold": 0.17, "agent_sees": "...", "ms": 41}
   GET  /health  "ok" once the model is loaded
-  GET  /static/offline.json   the comparison table shown on the page (written by scripts/demo_table.py)
+  GET  /        the demo page and its files (web/); the page itself runs the model in the browser
 
 Settings (environment variables): MODEL_DIR (folder with the tokenizer and the ONNX file), ONNX_FILE, THRESHOLD.
 THRESHOLD defaults to the value saved in MODEL_DIR/threshold.json: the score that flags 1% of clean AgentDojo outputs.
@@ -14,7 +13,7 @@ import time
 from pathlib import Path
 
 from fastapi import FastAPI
-from fastapi.responses import FileResponse, PlainTextResponse
+from fastapi.responses import PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -29,11 +28,10 @@ if os.environ.get("THRESHOLD"):
     THRESHOLD = float(os.environ["THRESHOLD"])
 else:
     THRESHOLD = json.load(open(saved))[ONNX_FILE] if saved.exists() else 0.5
-MAX_CHARS = 20000  # longer texts are cut, so one request cannot keep the free server busy
+MAX_CHARS = 20000  # longer texts are cut, so one request cannot keep the server busy
 
 detector = OnnxDetector(MODEL_DIR, ONNX_FILE)
 app = FastAPI(title="AgentShield")
-app.mount("/static", StaticFiles(directory=ROOT / "web" / "static"), name="static")
 
 
 class ScanIn(BaseModel):
@@ -54,6 +52,4 @@ def health():
     return "ok"
 
 
-@app.get("/")
-def page():
-    return FileResponse(ROOT / "web" / "index.html")
+app.mount("/", StaticFiles(directory=ROOT / "web", html=True), name="web")  # last, so /scan and /health come first
